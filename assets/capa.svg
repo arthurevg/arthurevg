@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="190" viewBox="0 0 920 190" role="img" aria-labelledby="title">
+  <title id="title">Arthur Evangelista · Engenharia de Software</title>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#bd94a5" opacity=".35"/></pattern>
+    <linearGradient id="bg"><stop stop-color="#291b26"/><stop offset="1" stop-color="#4c273e"/></linearGradient>
+  </defs>
+  <rect width="920" height="190" rx="16" fill="url(#bg)"/>
+  <path fill="url(#grid)" d="M535 0h385v190H535z"/>
+  <g stroke="#cf9288" fill="none" stroke-width="1.6" opacity=".78">
+    <path d="M590 136h75l45-45h78l54-54h78M640 160h52l51-51h77l41-41h59M675 184h42l58-58h71l30-30h44"/>
+    <g fill="#f3bca7"><circle cx="590" cy="136" r="3"/><circle cx="640" cy="160" r="3"/><circle cx="675" cy="184" r="3"/><circle cx="788" cy="91" r="3"/></g>
+  </g>
+  <rect x="38" y="48" width="27" height="3" fill="#efa58d"/>
+  <text x="77" y="54" font-family="monospace" font-size="15" letter-spacing="2" fill="#efc6b4">ENGENHARIA DE SOFTWARE</text>
+  <text x="36" y="129" font-family="system-ui, sans-serif" font-weight="650" font-size="56" letter-spacing="-2" fill="#fbf4eb">Arthur Evangelista<tspan fill="#efa58d">.</tspan></text>
+</svg>
