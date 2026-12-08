@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 const USER = process.env.GITHUB_USER || 'arthurevg';
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 
-// Ignora arquivos de build/infra que poluem a visão de linguagens de programação
 const IGNORED_LANGS = new Set([
   'Makefile',
   'Procfile',
@@ -17,43 +16,59 @@ const IGNORED_LANGS = new Set([
   'Rich Text Format',
 ]);
 
-// Limite de estrelas para repositórios externos (evita que 1 PR em um projeto gigante distorça o gráfico)
 const EXTERNAL_REPO_MAX_STARS = 100;
-
 const MONTHS_PT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+// Cores oficiais de linguagens do GitHub
+const GITHUB_LANG_COLORS = {
+  Python: '#3572A5',
+  TypeScript: '#3178C6',
+  JavaScript: '#f1e05a',
+  'C#': '#178600',
+  C: '#555555',
+  'C++': '#f34b7d',
+  Shell: '#89e051',
+  CSS: '#663399',
+  HTML: '#e34c26',
+  SQL: '#e38c00',
+  PLpgSQL: '#336791',
+  TSQL: '#e38c00',
+  Java: '#b07219',
+  Go: '#00ADD8',
+  Rust: '#dea584',
+  PHP: '#4F5D95',
+};
+
+const FALLBACK_COLORS = ['#58a6ff', '#3fb950', '#d29922', '#bc8cff', '#f778ba', '#8b949e'];
 
 const THEMES = {
   dark: {
     file: '../assets/stats-dark.svg',
-    cardBg: '#291b26',
-    cardBorder: '#5f4054',
-    tileBg: '#362332',
-    tileBorder: '#523648',
-    title: '#fbf4eb',
-    eyebrow: '#efc6b4',
-    muted: '#cdb7c1',
-    accent: '#efa58d',
-    barTrack: '#3d2838',
-    barMuted: '#684459',
-    barMid: '#b75a45',
-    barPeak: '#efa58d',
-    langColors: ['#efa58d', '#88c4be', '#e6d397', '#c4a7de', '#b3bace', '#d98c9d'],
+    cardBg: '#0d1117',
+    cardBorder: '#30363d',
+    tileBg: '#161b22',
+    tileBorder: '#21262d',
+    title: '#e6edf3',
+    muted: '#8b949e',
+    barTrack: '#161b22',
+    barLow: '#0e4429',
+    barMid: '#26a641',
+    barPeak: '#39d353',
+    divider: '#21262d',
   },
   light: {
     file: '../assets/stats-light.svg',
-    cardBg: '#f8f4ed',
-    cardBorder: '#d7cbc2',
-    tileBg: '#efe7dc',
-    tileBorder: '#dfd3c8',
-    title: '#291b26',
-    eyebrow: '#9c2f1b',
-    muted: '#5d4d55',
-    accent: '#b73a23',
-    barTrack: '#e6dcd0',
-    barMuted: '#c9b4a8',
-    barMid: '#c4684d',
-    barPeak: '#9c2f1b',
-    langColors: ['#b73a23', '#2d6a66', '#8d6219', '#6d3f7a', '#3d5a80', '#9e4765'],
+    cardBg: '#ffffff',
+    cardBorder: '#d0d7de',
+    tileBg: '#f6f8fa',
+    tileBorder: '#d8dee4',
+    title: '#1f2328',
+    muted: '#656d76',
+    barTrack: '#ebedf0',
+    barLow: '#9be9a8',
+    barMid: '#40c463',
+    barPeak: '#216e39',
+    divider: '#e6ebf1',
   },
 };
 
@@ -66,15 +81,12 @@ const esc = (s) =>
 
 async function fetchGraphQLData() {
   if (!TOKEN) {
-    throw new Error('GH_TOKEN ausente: defina GH_TOKEN para consultar a API GraphQL do GitHub.');
+    throw new Error('GH_TOKEN ausente.');
   }
 
   const query = `
     query($login: String!) {
       user(login: $login) {
-        allPublicRepos: repositories(first: 1, ownerAffiliations: OWNER, privacy: PUBLIC) {
-          totalCount
-        }
         ownRepos: repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
           nodes {
             nameWithOwner
@@ -82,7 +94,7 @@ async function fetchGraphQLData() {
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
-                node { name }
+                node { name color }
               }
             }
           }
@@ -99,7 +111,7 @@ async function fetchGraphQLData() {
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
-                node { name }
+                node { name color }
               }
             }
           }
@@ -141,7 +153,6 @@ async function fetchGraphQLData() {
   const user = payload.data?.user;
   if (!user) throw new Error(`Usuário ${USER} não encontrado.`);
 
-  // 1. Dias de contribuição, dias ativos, maior sequência e buckets mensais
   const days = user.contributionsCollection.contributionCalendar.weeks
     .flatMap((w) => w.contributionDays)
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -164,14 +175,12 @@ async function fetchGraphQLData() {
     monthMap.set(ym, (monthMap.get(ym) || 0) + count);
   }
 
-  // Pega exatamente os últimos 12 meses fechados/atuais
   const sortedMonths = [...monthMap.entries()].sort(([a], [b]) => a.localeCompare(b));
   const last12 = sortedMonths.slice(-12).map(([ym, total]) => {
     const monthIndex = Number(ym.slice(5, 7)) - 1;
     return { ym, label: MONTHS_PT[monthIndex] || ym.slice(5, 7), total };
   });
 
-  // 2. Agregação equilibrada de linguagens (normalizada por repositório)
   const ownNodes = (user.ownRepos?.nodes || []).filter(Boolean);
   const contribNodes = (user.contributedRepos?.nodes || []).filter(
     (repo) => repo && (repo.stargazerCount || 0) < EXTERNAL_REPO_MAX_STARS
@@ -179,6 +188,7 @@ async function fetchGraphQLData() {
 
   const seen = new Set();
   const langWeights = new Map();
+  const langColors = new Map();
 
   for (const repo of [...ownNodes, ...contribNodes]) {
     if (!repo?.nameWithOwner || seen.has(repo.nameWithOwner)) continue;
@@ -194,6 +204,9 @@ async function fetchGraphQLData() {
     for (const edge of edges) {
       const share = edge.size / repoTotal;
       langWeights.set(edge.node.name, (langWeights.get(edge.node.name) || 0) + share);
+      if (edge.node.color && !langColors.has(edge.node.name)) {
+        langColors.set(edge.node.name, edge.node.color);
+      }
     }
   }
 
@@ -202,18 +215,23 @@ async function fetchGraphQLData() {
     .slice(0, 6);
 
   const weightSum = sortedLangs.reduce((sum, [, w]) => sum + w, 0) || 1;
-  const rawLangs = sortedLangs.map(([name, weight]) => {
+  const rawLangs = sortedLangs.map(([name, weight], i) => {
     const exact = (weight / weightSum) * 100;
-    return { name, pct: exact, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
+    const color =
+      GITHUB_LANG_COLORS[name] || langColors.get(name) || FALLBACK_COLORS[i % FALLBACK_COLORS.length];
+    return { name, color, pct: exact, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
   });
+
   let remainder = 100 - rawLangs.reduce((sum, item) => sum + item.floor, 0);
   for (const item of [...rawLangs].sort((a, b) => b.rem - a.rem)) {
     if (remainder <= 0) break;
     item.floor += 1;
     remainder -= 1;
   }
-  const languages = rawLangs.map(({ name, pct, floor }) => ({
+
+  const languages = rawLangs.map(({ name, color, pct, floor }) => ({
     name,
+    color,
     pct,
     displayPct: floor,
   }));
@@ -222,7 +240,6 @@ async function fetchGraphQLData() {
     totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
     activeDays,
     longestStreak,
-    publicRepos: user.allPublicRepos?.totalCount || 0,
     monthly: last12,
     languages,
   };
@@ -230,40 +247,36 @@ async function fetchGraphQLData() {
 
 function renderCardSVG(data, theme) {
   const W = 920;
-  const H = 272;
+  const H = 228;
   const leftW = 472;
   const gap = 16;
   const rightX = leftW + gap;
   const rightW = W - rightX;
 
-  // Tiles KPI do card esquerdo
   const kpis = [
     { value: String(data.totalContributions), label: 'Contribuições' },
     { value: String(data.activeDays), label: 'Dias ativos' },
-    { value: `${data.longestStreak}d`, label: 'Maior sequência' },
+    { value: `${data.longestStreak} dias`, label: 'Maior sequência' },
   ];
 
   const tileW = 136;
   const tileGap = 10;
-  const tileStartX = 22;
-
   const kpiSvg = kpis
     .map((kpi, i) => {
-      const tx = tileStartX + i * (tileW + tileGap);
+      const tx = 22 + i * (tileW + tileGap);
       return `
     <g>
-      <rect x="${tx}" y="52" width="${tileW}" height="62" rx="10" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="1"/>
-      <text x="${tx + 14}" y="82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="24" font-weight="700" fill="${theme.title}">${esc(kpi.value)}</text>
-      <text x="${tx + 14}" y="102" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="11.5" font-weight="500" fill="${theme.muted}">${esc(kpi.label)}</text>
+      <rect x="${tx}" y="48" width="${tileW}" height="56" rx="8" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="1"/>
+      <text x="${tx + 12}" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="${theme.title}">${esc(kpi.value)}</text>
+      <text x="${tx + 12}" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="${theme.muted}">${esc(kpi.label)}</text>
     </g>`;
     })
     .join('');
 
-  // Gráfico de barras mensais (12 meses)
   const maxMonth = Math.max(...data.monthly.map((m) => m.total), 1);
   const chartX = 24;
-  const chartBottom = 222;
-  const chartMaxH = 60;
+  const chartBottom = 192;
+  const chartMaxH = 56;
   const slotW = 35.33;
   const barW = 20;
 
@@ -271,7 +284,7 @@ function renderCardSVG(data, theme) {
     .map((m, i) => {
       const bx = chartX + i * slotW + (slotW - barW) / 2;
       const ratio = m.total / maxMonth;
-      const bh = m.total > 0 ? Math.max(6, Math.round(ratio * chartMaxH)) : 4;
+      const bh = m.total > 0 ? Math.max(5, Math.round(ratio * chartMaxH)) : 3;
       const by = chartBottom - bh;
       const fill =
         m.total === 0
@@ -280,87 +293,72 @@ function renderCardSVG(data, theme) {
             ? theme.barPeak
             : ratio >= 0.35
               ? theme.barMid
-              : theme.barMuted;
+              : theme.barLow;
       const labelX = bx + barW / 2;
       const valueLabel =
         m.total === maxMonth && m.total > 0
-          ? `<text x="${labelX.toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="${theme.eyebrow}">${m.total}</text>`
+          ? `<text x="${labelX.toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" fill="${theme.muted}">${m.total}</text>`
           : '';
       return `
       ${valueLabel}
-      <rect x="${bx.toFixed(1)}" y="${by}" width="${barW}" height="${bh}" rx="4" fill="${fill}"/>
-      <text x="${labelX.toFixed(1)}" y="${chartBottom + 16}" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="${theme.muted}">${esc(m.label)}</text>`;
+      <rect x="${bx.toFixed(1)}" y="${by}" width="${barW}" height="${bh}" rx="3" fill="${fill}"/>
+      <text x="${labelX.toFixed(1)}" y="${chartBottom + 16}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="${theme.muted}">${esc(m.label)}</text>`;
     })
     .join('');
 
-  // Barra segmentada de linguagens (card direito)
   const segX = rightX + 22;
-  const segY = 76;
+  const segY = 54;
   const segW = rightW - 44;
-  const segH = 14;
+  const segH = 12;
   let curX = segX;
 
   const segmentsSvg = data.languages
     .map((lang, i) => {
       const w = i === data.languages.length - 1 ? segX + segW - curX : (segW * lang.pct) / 100;
-      const rect = `<rect x="${curX.toFixed(2)}" y="${segY}" width="${Math.max(0, w).toFixed(2)}" height="${segH}" fill="${theme.langColors[i % theme.langColors.length]}"/>`;
+      const rect = `<rect x="${curX.toFixed(2)}" y="${segY}" width="${Math.max(0, w).toFixed(2)}" height="${segH}" fill="${lang.color}"/>`;
       curX += w;
       return rect;
     })
     .join('');
 
-  // Legenda 2 colunas × 3 linhas (alinhamento exato dentro dos 388px internos)
   const legendSvg = data.languages
     .map((lang, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const lx = rightX + 22 + col * 202;
-      const ly = 122 + row * 38;
-      const color = theme.langColors[i % theme.langColors.length];
+      const ly = 104 + row * 40;
       const pctText = lang.pct < 1 ? '<1%' : `${lang.displayPct ?? Math.round(lang.pct)}%`;
       return `
     <g>
-      <circle cx="${lx + 6}" cy="${ly - 4}" r="5" fill="${color}"/>
-      <text x="${lx + 19}" y="${ly}" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="${theme.title}">${esc(lang.name)}</text>
-      <text x="${lx + 186}" y="${ly}" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="${theme.muted}">${pctText}</text>
-      <line x1="${lx}" y1="${ly + 12}" x2="${lx + 186}" y2="${ly + 12}" stroke="${theme.tileBorder}" stroke-width="1" opacity="0.6"/>
+      <circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${lang.color}"/>
+      <text x="${lx + 18}" y="${ly}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="${theme.title}">${esc(lang.name)}</text>
+      <text x="${lx + 186}" y="${ly}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="${theme.muted}">${pctText}</text>
+      <line x1="${lx}" y1="${ly + 13}" x2="${lx + 186}" y2="${ly + 13}" stroke="${theme.divider}" stroke-width="1"/>
     </g>`;
     })
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="stats-title stats-desc">
-  <title id="stats-title">Resumo de atividade e linguagens de ${esc(USER)} no GitHub</title>
-  <desc id="stats-desc">${data.totalContributions} contribuições nos últimos 12 meses em ${data.activeDays} dias ativos, maior sequência de ${data.longestStreak} dias, e distribuição de linguagens mais usadas.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="stats-title">
+  <title id="stats-title">Estatísticas e linguagens de ${esc(USER)} no GitHub</title>
   <defs>
     <clipPath id="lang-bar-clip">
-      <rect x="${segX}" y="${segY}" width="${segW}" height="${segH}" rx="7"/>
+      <rect x="${segX}" y="${segY}" width="${segW}" height="${segH}" rx="6"/>
     </clipPath>
   </defs>
 
-  <!-- Card esquerdo: Atividade -->
-  <rect x="0.75" y="0.75" width="${leftW - 1.5}" height="${H - 1.5}" rx="14" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="1.5"/>
-  <rect x="22" y="25" width="16" height="2.5" rx="1.25" fill="${theme.accent}"/>
-  <text x="46" y="30" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6" fill="${theme.eyebrow}">ATIVIDADE (12 MESES)</text>
+  <rect x="0.5" y="0.5" width="${leftW - 1}" height="${H - 1}" rx="10" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="1"/>
+  <text x="22" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="${theme.title}">Últimos 12 meses</text>
   ${kpiSvg}
-
-  <text x="24" y="136" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="11.5" font-weight="600" fill="${theme.muted}">Ritmo mensal de contribuições</text>
-  <line x1="24" y1="${chartBottom}" x2="${leftW - 24}" y2="${chartBottom}" stroke="${theme.tileBorder}" stroke-width="1"/>
+  <line x1="24" y1="${chartBottom}" x2="${leftW - 24}" y2="${chartBottom}" stroke="${theme.divider}" stroke-width="1"/>
   ${barsSvg}
-  <text x="24" y="256" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="10.5" fill="${theme.muted}">Atualizado via GitHub Actions · dados públicos</text>
 
-  <!-- Card direito: Linguagens -->
-  <rect x="${rightX + 0.75}" y="0.75" width="${rightW - 1.5}" height="${H - 1.5}" rx="14" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="1.5"/>
-  <rect x="${rightX + 22}" y="25" width="16" height="2.5" rx="1.25" fill="${theme.accent}"/>
-  <text x="${rightX + 46}" y="30" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6" fill="${theme.eyebrow}">LINGUAGENS MAIS USADAS</text>
-  <text x="${rightX + 22}" y="58" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="12" fill="${theme.muted}">Média balanceada entre repositórios próprios e de equipe</text>
-
-  <rect x="${segX}" y="${segY}" width="${segW}" height="${segH}" rx="7" fill="${theme.barTrack}"/>
+  <rect x="${rightX + 0.5}" y="0.5" width="${rightW - 1}" height="${H - 1}" rx="10" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="1"/>
+  <text x="${rightX + 22}" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="${theme.title}">Linguagens mais usadas</text>
+  <rect x="${segX}" y="${segY}" width="${segW}" height="${segH}" rx="6" fill="${theme.barTrack}"/>
   <g clip-path="url(#lang-bar-clip)">
     ${segmentsSvg}
   </g>
   ${legendSvg}
-
-  <text x="${rightX + 22}" y="256" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="10.5" fill="${theme.muted}">${data.publicRepos} repositórios públicos + contribuições em organizações</text>
 </svg>
 `;
 }

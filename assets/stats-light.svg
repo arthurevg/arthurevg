@@ -1,112 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="272" viewBox="0 0 920 272" role="img" aria-labelledby="stats-title stats-desc">
-  <title id="stats-title">Resumo de atividade e linguagens de arthurevg no GitHub</title>
-  <desc id="stats-desc">370 contribuições nos últimos 12 meses em 98 dias ativos, maior sequência de 9 dias, e distribuição de linguagens mais usadas.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="228" viewBox="0 0 920 228" role="img" aria-labelledby="stats-title">
+  <title id="stats-title">Estatísticas e linguagens de arthurevg no GitHub</title>
   <defs>
     <clipPath id="lang-bar-clip">
-      <rect x="510" y="76" width="388" height="14" rx="7"/>
+      <rect x="510" y="54" width="388" height="12" rx="6"/>
     </clipPath>
   </defs>
 
-  <!-- Card esquerdo: Atividade -->
-  <rect x="0.75" y="0.75" width="470.5" height="270.5" rx="14" fill="#f8f4ed" stroke="#d7cbc2" stroke-width="1.5"/>
-  <rect x="22" y="25" width="16" height="2.5" rx="1.25" fill="#b73a23"/>
-  <text x="46" y="30" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6" fill="#9c2f1b">ATIVIDADE (12 MESES)</text>
+  <rect x="0.5" y="0.5" width="471" height="227" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="22" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2328">Últimos 12 meses</text>
     <g>
-      <rect x="22" y="52" width="136" height="62" rx="10" fill="#efe7dc" stroke="#dfd3c8" stroke-width="1"/>
-      <text x="36" y="82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="24" font-weight="700" fill="#291b26">370</text>
-      <text x="36" y="102" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d4d55">Contribuições</text>
+      <rect x="22" y="48" width="136" height="56" rx="8" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">371</text>
+      <text x="34" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Contribuições</text>
     </g>
     <g>
-      <rect x="168" y="52" width="136" height="62" rx="10" fill="#efe7dc" stroke="#dfd3c8" stroke-width="1"/>
-      <text x="182" y="82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="24" font-weight="700" fill="#291b26">98</text>
-      <text x="182" y="102" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d4d55">Dias ativos</text>
+      <rect x="168" y="48" width="136" height="56" rx="8" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+      <text x="180" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">98</text>
+      <text x="180" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Dias ativos</text>
     </g>
     <g>
-      <rect x="314" y="52" width="136" height="62" rx="10" fill="#efe7dc" stroke="#dfd3c8" stroke-width="1"/>
-      <text x="328" y="82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="24" font-weight="700" fill="#291b26">9d</text>
-      <text x="328" y="102" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d4d55">Maior sequência</text>
+      <rect x="314" y="48" width="136" height="56" rx="8" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+      <text x="326" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">9 dias</text>
+      <text x="326" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Maior sequência</text>
     </g>
+  <line x1="24" y1="192" x2="448" y2="192" stroke="#e6ebf1" stroke-width="1"/>
+      <rect x="31.7" y="189" width="20" height="3" rx="3" fill="#ebedf0"/>
+      <text x="41.7" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Jan</text>
+      <rect x="67.0" y="189" width="20" height="3" rx="3" fill="#ebedf0"/>
+      <text x="77.0" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Fev</text>
+      <rect x="102.3" y="182" width="20" height="10" rx="3" fill="#9be9a8"/>
+      <text x="112.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Mar</text>
+      <text x="147.7" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" fill="#656d76">68</text>
+      <rect x="137.7" y="136" width="20" height="56" rx="3" fill="#216e39"/>
+      <text x="147.7" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Abr</text>
+      <rect x="173.0" y="156" width="20" height="36" rx="3" fill="#40c463"/>
+      <text x="183.0" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Mai</text>
+      <rect x="208.3" y="165" width="20" height="27" rx="3" fill="#40c463"/>
+      <text x="218.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Jun</text>
+      <rect x="243.6" y="171" width="20" height="21" rx="3" fill="#40c463"/>
+      <text x="253.6" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Jul</text>
+      <rect x="279.0" y="185" width="20" height="7" rx="3" fill="#9be9a8"/>
+      <text x="289.0" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Ago</text>
+      <rect x="314.3" y="163" width="20" height="29" rx="3" fill="#40c463"/>
+      <text x="324.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Set</text>
+      <rect x="349.6" y="147" width="20" height="45" rx="3" fill="#216e39"/>
+      <text x="359.6" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Out</text>
+      <rect x="385.0" y="144" width="20" height="48" rx="3" fill="#216e39"/>
+      <text x="395.0" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Nov</text>
+      <rect x="420.3" y="166" width="20" height="26" rx="3" fill="#40c463"/>
+      <text x="430.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Dez</text>
 
-  <text x="24" y="136" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5d4d55">Ritmo mensal de contribuições</text>
-  <line x1="24" y1="222" x2="448" y2="222" stroke="#dfd3c8" stroke-width="1"/>
-      <rect x="31.7" y="218" width="20" height="4" rx="4" fill="#e6dcd0"/>
-      <text x="41.7" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Jan</text>
-      <rect x="67.0" y="218" width="20" height="4" rx="4" fill="#e6dcd0"/>
-      <text x="77.0" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Fev</text>
-      <rect x="102.3" y="211" width="20" height="11" rx="4" fill="#c9b4a8"/>
-      <text x="112.3" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Mar</text>
-      <text x="147.7" y="157" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#9c2f1b">68</text>
-      <rect x="137.7" y="162" width="20" height="60" rx="4" fill="#9c2f1b"/>
-      <text x="147.7" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Abr</text>
-      <rect x="173.0" y="183" width="20" height="39" rx="4" fill="#c4684d"/>
-      <text x="183.0" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Mai</text>
-      <rect x="208.3" y="193" width="20" height="29" rx="4" fill="#c4684d"/>
-      <text x="218.3" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Jun</text>
-      <rect x="243.6" y="200" width="20" height="22" rx="4" fill="#c4684d"/>
-      <text x="253.6" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Jul</text>
-      <rect x="279.0" y="214" width="20" height="8" rx="4" fill="#c9b4a8"/>
-      <text x="289.0" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Ago</text>
-      <rect x="314.3" y="191" width="20" height="31" rx="4" fill="#c4684d"/>
-      <text x="324.3" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Set</text>
-      <rect x="349.6" y="173" width="20" height="49" rx="4" fill="#9c2f1b"/>
-      <text x="359.6" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Out</text>
-      <rect x="385.0" y="171" width="20" height="51" rx="4" fill="#9c2f1b"/>
-      <text x="395.0" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Nov</text>
-      <rect x="420.3" y="195" width="20" height="27" rx="4" fill="#c4684d"/>
-      <text x="430.3" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#5d4d55">Dez</text>
-  <text x="24" y="256" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="10.5" fill="#5d4d55">Atualizado via GitHub Actions · dados públicos</text>
-
-  <!-- Card direito: Linguagens -->
-  <rect x="488.75" y="0.75" width="430.5" height="270.5" rx="14" fill="#f8f4ed" stroke="#d7cbc2" stroke-width="1.5"/>
-  <rect x="510" y="25" width="16" height="2.5" rx="1.25" fill="#b73a23"/>
-  <text x="534" y="30" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6" fill="#9c2f1b">LINGUAGENS MAIS USADAS</text>
-  <text x="510" y="58" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="12" fill="#5d4d55">Média balanceada entre repositórios próprios e de equipe</text>
-
-  <rect x="510" y="76" width="388" height="14" rx="7" fill="#e6dcd0"/>
+  <rect x="488.5" y="0.5" width="431" height="227" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="510" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2328">Linguagens mais usadas</text>
+  <rect x="510" y="54" width="388" height="12" rx="6" fill="#ebedf0"/>
   <g clip-path="url(#lang-bar-clip)">
-    <rect x="510.00" y="76" width="165.71" height="14" fill="#b73a23"/>
-    <rect x="675.71" y="76" width="57.19" height="14" fill="#2d6a66"/>
-    <rect x="732.91" y="76" width="56.76" height="14" fill="#8d6219"/>
-    <rect x="789.67" y="76" width="56.07" height="14" fill="#6d3f7a"/>
-    <rect x="845.74" y="76" width="38.18" height="14" fill="#3d5a80"/>
-    <rect x="883.92" y="76" width="14.08" height="14" fill="#9e4765"/>
+    <rect x="510.00" y="54" width="165.71" height="12" fill="#3572A5"/>
+    <rect x="675.71" y="54" width="57.19" height="12" fill="#178600"/>
+    <rect x="732.91" y="54" width="56.76" height="12" fill="#3178C6"/>
+    <rect x="789.67" y="54" width="56.07" height="12" fill="#f1e05a"/>
+    <rect x="845.74" y="54" width="38.18" height="12" fill="#555555"/>
+    <rect x="883.92" y="54" width="14.08" height="12" fill="#89e051"/>
   </g>
     <g>
-      <circle cx="516" cy="118" r="5" fill="#b73a23"/>
-      <text x="529" y="122" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="#291b26">Python</text>
-      <text x="696" y="122" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#5d4d55">43%</text>
-      <line x1="510" y1="134" x2="696" y2="134" stroke="#dfd3c8" stroke-width="1" opacity="0.6"/>
+      <circle cx="515" cy="100" r="5" fill="#3572A5"/>
+      <text x="528" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1f2328">Python</text>
+      <text x="696" y="104" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#656d76">43%</text>
+      <line x1="510" y1="117" x2="696" y2="117" stroke="#e6ebf1" stroke-width="1"/>
     </g>
     <g>
-      <circle cx="718" cy="118" r="5" fill="#2d6a66"/>
-      <text x="731" y="122" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="#291b26">C#</text>
-      <text x="898" y="122" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#5d4d55">15%</text>
-      <line x1="712" y1="134" x2="898" y2="134" stroke="#dfd3c8" stroke-width="1" opacity="0.6"/>
+      <circle cx="717" cy="100" r="5" fill="#178600"/>
+      <text x="730" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1f2328">C#</text>
+      <text x="898" y="104" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#656d76">15%</text>
+      <line x1="712" y1="117" x2="898" y2="117" stroke="#e6ebf1" stroke-width="1"/>
     </g>
     <g>
-      <circle cx="516" cy="156" r="5" fill="#8d6219"/>
-      <text x="529" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="#291b26">TypeScript</text>
-      <text x="696" y="160" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#5d4d55">15%</text>
-      <line x1="510" y1="172" x2="696" y2="172" stroke="#dfd3c8" stroke-width="1" opacity="0.6"/>
+      <circle cx="515" cy="140" r="5" fill="#3178C6"/>
+      <text x="528" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1f2328">TypeScript</text>
+      <text x="696" y="144" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#656d76">15%</text>
+      <line x1="510" y1="157" x2="696" y2="157" stroke="#e6ebf1" stroke-width="1"/>
     </g>
     <g>
-      <circle cx="718" cy="156" r="5" fill="#6d3f7a"/>
-      <text x="731" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="#291b26">JavaScript</text>
-      <text x="898" y="160" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#5d4d55">14%</text>
-      <line x1="712" y1="172" x2="898" y2="172" stroke="#dfd3c8" stroke-width="1" opacity="0.6"/>
+      <circle cx="717" cy="140" r="5" fill="#f1e05a"/>
+      <text x="730" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1f2328">JavaScript</text>
+      <text x="898" y="144" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#656d76">14%</text>
+      <line x1="712" y1="157" x2="898" y2="157" stroke="#e6ebf1" stroke-width="1"/>
     </g>
     <g>
-      <circle cx="516" cy="194" r="5" fill="#3d5a80"/>
-      <text x="529" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="#291b26">C</text>
-      <text x="696" y="198" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#5d4d55">10%</text>
-      <line x1="510" y1="210" x2="696" y2="210" stroke="#dfd3c8" stroke-width="1" opacity="0.6"/>
+      <circle cx="515" cy="180" r="5" fill="#555555"/>
+      <text x="528" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1f2328">C</text>
+      <text x="696" y="184" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#656d76">10%</text>
+      <line x1="510" y1="197" x2="696" y2="197" stroke="#e6ebf1" stroke-width="1"/>
     </g>
     <g>
-      <circle cx="718" cy="194" r="5" fill="#9e4765"/>
-      <text x="731" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="14" font-weight="600" fill="#291b26">Shell</text>
-      <text x="898" y="198" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#5d4d55">3%</text>
-      <line x1="712" y1="210" x2="898" y2="210" stroke="#dfd3c8" stroke-width="1" opacity="0.6"/>
+      <circle cx="717" cy="180" r="5" fill="#89e051"/>
+      <text x="730" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1f2328">Shell</text>
+      <text x="898" y="184" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#656d76">3%</text>
+      <line x1="712" y1="197" x2="898" y2="197" stroke="#e6ebf1" stroke-width="1"/>
     </g>
-
-  <text x="510" y="256" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="10.5" fill="#5d4d55">12 repositórios públicos + contribuições em organizações</text>
 </svg>
