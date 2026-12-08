@@ -1,14 +1,13 @@
-name: Generate snake animation
+name: Atualizar cobrinha de contribuições
 
 on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
-
+  schedule:
+    # Roda duas vezes ao dia (00:00 e 12:00 UTC)
+    - cron: "0 */12 * * *"
   workflow_dispatch:
-
   push:
     branches:
-    - master
+      - main
 
 jobs:
   generate:
@@ -18,14 +17,15 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: generate snake.svg
+      - name: Gerar SVGs da cobrinha (dark e light na paleta do portfólio)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: dist/snake.svg?palette=github-dark
+          outputs: |
+            dist/snake.svg?color_snake=#efa58d&color_dots=#231820,#4e2b3e,#7d3c47,#b7543c,#efa58d
+            dist/snake-light.svg?color_snake=#b73a23&color_dots=#ece5dc,#dfc3b4,#cc8f78,#b75a42,#391b32
 
-
-      - name: push snake.svg to the output branch
+      - name: Publicar na branch output
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
