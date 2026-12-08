@@ -11,7 +11,7 @@
   
     <g>
       <rect x="22" y="48" width="136" height="56" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#e6edf3">373</text>
+      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#e6edf3">375</text>
       <text x="34" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">Contribuições</text>
     </g>
     <g>
@@ -60,7 +60,7 @@
       <rect x="385.0" y="144" width="20" height="48" rx="3" fill="#39d353"/>
       <text x="395.0" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#8b949e">Nov</text>
       
-      <rect x="420.3" y="164" width="20" height="28" rx="3" fill="#26a641"/>
+      <rect x="420.3" y="162" width="20" height="30" rx="3" fill="#26a641"/>
       <text x="430.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#8b949e">Dez</text>
 
   <rect x="488.5" y="0.5" width="431" height="227" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
