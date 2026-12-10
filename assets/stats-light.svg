@@ -11,12 +11,12 @@
   
     <g>
       <rect x="22" y="48" width="136" height="56" rx="8" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
-      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">375</text>
+      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">392</text>
       <text x="34" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Contribuições</text>
     </g>
     <g>
       <rect x="168" y="48" width="136" height="56" rx="8" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
-      <text x="180" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">98</text>
+      <text x="180" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">99</text>
       <text x="180" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Dias ativos</text>
     </g>
     <g>
@@ -60,7 +60,7 @@
       <rect x="385.0" y="144" width="20" height="48" rx="3" fill="#216e39"/>
       <text x="395.0" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Nov</text>
       
-      <rect x="420.3" y="162" width="20" height="30" rx="3" fill="#40c463"/>
+      <rect x="420.3" y="148" width="20" height="44" rx="3" fill="#216e39"/>
       <text x="430.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Dez</text>
 
   <rect x="488.5" y="0.5" width="431" height="227" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
