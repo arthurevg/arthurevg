@@ -11,7 +11,7 @@
   
     <g>
       <rect x="22" y="48" width="136" height="56" rx="8" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
-      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">406</text>
+      <text x="34" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">407</text>
       <text x="34" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">Contribuições</text>
     </g>
     <g>
@@ -54,7 +54,7 @@
       <rect x="314.3" y="163" width="20" height="29" rx="3" fill="#40c463"/>
       <text x="324.3" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Set</text>
       
-      <rect x="349.6" y="147" width="20" height="45" rx="3" fill="#216e39"/>
+      <rect x="349.6" y="146" width="20" height="46" rx="3" fill="#216e39"/>
       <text x="359.6" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#656d76">Out</text>
       
       <rect x="385.0" y="144" width="20" height="48" rx="3" fill="#216e39"/>
